@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 32% 91%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 214 32% 91%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 214 32% 91%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 85%;
+    --input: 214 32% 91%;
+    --ring: 210 100% 45%;
+
+    --radius: 0.5rem;
+
+    /* Energy Dashboard specific colors */
+    --chart-live: 4 90% 58%;
+    --chart-grid: 142 71% 45%;
+    --chart-solar: 35 92% 50%;
+    
+    /* Severity colors */
+    --severity-critical: 0 84% 60%;
+    --severity-major: 35 92% 50%;
+    --severity-minor: 187 100% 42%;
+    --severity-site-down: 50 90% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 210 40% 96%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 210 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 214 32% 91%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 85%;
+    --sidebar-ring: 210 100% 45%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 270 91% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 217 33% 12%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 15%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 217 33% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 217 33% 20%;
+    --input: 217 33% 15%;
+    --ring: 270 91% 65%;
+
+    /* Sidebar */
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 270 91% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 33% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 217 33% 15%;
+    --sidebar-ring: 270 91% 65%;
+  }
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -moz-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+  }
+
+  .dark .glass-panel {
+    @apply bg-card/90 backdrop-blur-sm border-border/60;
+  }
+
+  .glow-effect {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.15);
+  }
+
+  .severity-badge {
+    @apply px-2 py-0.5 rounded text-xs font-medium uppercase tracking-wide;
+  }
+
+  .severity-critical {
+    @apply bg-destructive/20 text-destructive;
+  }
+
+  .severity-major {
+    background: hsl(var(--chart-solar) / 0.2);
+    color: hsl(var(--chart-solar));
+  }
+
+  .severity-minor {
+    background: hsl(var(--severity-minor) / 0.2);
+    color: hsl(var(--severity-minor));
+  }
+
+  .severity-site-down {
+    background: hsl(var(--severity-site-down) / 0.2);
+    color: hsl(var(--severity-site-down));
+  }
+
+  /* Enhanced dark mode table styling */
+  .dark table {
+    @apply bg-card;
+  }
+
+  .dark thead {
+    @apply bg-card/50;
+  }
+
+  .dark tbody tr {
+    @apply border-border/50;
+  }
+
+  .dark tbody tr:hover {
+    @apply bg-secondary/40;
+  }
+
+  /* Enhanced dark mode form elements */
+  .dark input[type="text"],
+  .dark input[type="datetime-local"],
+  .dark textarea,
+  .dark select {
+    @apply bg-input border-border text-foreground;
+  }
+
+  .dark input[type="text"]:focus,
+  .dark input[type="datetime-local"]:focus,
+  .dark textarea:focus,
+  .dark select:focus {
+    @apply border-primary ring-primary/20;
+  }
+
+  /* Enhanced dark mode buttons */
+  .dark button[type="submit"],
+  .dark .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90;
+  }
+
+  /* Enhanced dark mode dropdowns and popovers */
+  .dark [role="listbox"],
+  .dark [role="menu"] {
+    @apply bg-popover border-border;
+  }
+}
+
+@layer utilities {
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 10px hsl(var(--chart-live) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--chart-live) / 0.6);
+    }
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted));
+    border-radius: 3px;
+  }
+}
